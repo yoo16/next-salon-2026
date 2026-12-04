@@ -24,7 +24,13 @@ export default function Header() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
-          <Link href="/login" className={linkClass}>ログイン</Link>
+          {loading ? null : user ? (
+            <button type="button" onClick={signOut} className={linkClass}>
+              ログアウト
+            </button>
+          ) : (
+            <Link href="/login" className={linkClass}>ログイン</Link>
+          )}
         </div>
       </div>
     </header>
