@@ -1,6 +1,12 @@
+"use client"
+
 import Link from "next/link"
+// 共通の useContext を使用して認証情報を取得
+import { useAuth } from "@/contexts/AuthContext"
 
 export default function Header() {
+  const { user, loading, signOut } = useAuth()
+
   const linkClass = "text-sm rounded-full px-4 py-2 hover:bg-slate-500/10"
 
   return (
