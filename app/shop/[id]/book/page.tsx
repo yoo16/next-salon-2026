@@ -4,6 +4,7 @@ import { getShop, getMenus, getStaffs } from '@/lib/services/shops';
 import { notFound } from 'next/navigation';
 // useState を使えるようにする場合は、"use client" を有効にする必要があります。
 // import { useState } from 'react'
+import RequireAuth from "@/components/RequireAuth"
 
 // BookingForm コンポーネントをインポート
 import BookingForm from '@/components/booking/BookingForm';
@@ -37,7 +38,7 @@ export default async function BookingPage({ params }: BookingPageProps) {
     const [menus, staffs] = await Promise.all([getMenus(id), getStaffs(id)])
 
     return (
-        <div>
+        <RequireAuth>
             <SectionHeading
                 eyebrow="Booking"
                 title={`${shop.name} の予約`}
@@ -51,6 +52,6 @@ export default async function BookingPage({ params }: BookingPageProps) {
                 candidateDates={getCandidateDates()}
                 timeSlots={TIME_SLOTS}
             />
-        </div>
+        </RequireAuth>
     )
 }
